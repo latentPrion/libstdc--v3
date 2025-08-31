@@ -157,9 +157,15 @@ pic_mode='default'
 # Eliminate -lstdc++ addition to postdeps for cross compiles.
 postdeps_CXX=`echo " $postdeps_CXX " | sed 's, -lstdc++ ,,g'`
 
-# Possibly disable most of the library.
-## TODO: Consider skipping unncessary tests altogether in this case, rather
-## than just ignoring the results.  Faster /and/ more correct, win win.
+# Possibly disable most of the library for freestanding environment.
+if test "x$enable_freestanding" = "xyes"; then
+  # For freestanding, disable hosted features
+  is_hosted=false
+  GLIBCXX_HOSTED=false
+else
+  # Check if we're in a hosted environment
+  GLIBCXX_HOSTED
+fi
 GLIBCXX_ENABLE_HOSTED
 
 # Enable descriptive messages to standard output on termination.
